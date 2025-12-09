@@ -1,0 +1,27 @@
+.bg-dark {
+    background-color: #0f172a !important; /* Dark blue/slate color */
+}
+
+.nav-link {
+    color: #cbd5e1 !important; /* Light gray text */
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff !important;
+    }
+
+    &.active {
+        background-color: #3b82f6;
+        color: #fff !important;
+    }
+}
+
+.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

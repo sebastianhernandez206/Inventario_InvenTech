@@ -1,0 +1,55 @@
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pedidos</h2>
+        <button class="btn btn-success d-flex align-items-center gap-2 shadow-sm" routerLink="/form-pedidos">
+            <i class="bi bi-plus-lg"></i>
+            Nuevo pedido
+        </button>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-4 rounded-start">ID</th>
+                        <th>Proveedor</th>
+                        <th>Fecha</th>
+                        <th>Cantidad</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-end pe-4 rounded-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let pedido of pedidos">
+                        <td class="ps-4 fw-medium text-secondary">#{{ pedido.ID_pedido }}</td>
+                        <td>{{ pedido.proveedor }}</td>
+                        <td>{{ pedido.fecha_creacion | date:'mediumDate' }}</td>
+                        <td class="fw-medium">{{ pedido.total_productos }}</td>
+                        <td class="text-center">
+                            <select class="form-select form-select-sm badge-select" [ngClass]="{
+                                        'text-success border-success': pedido.estado === 'Entregado',
+                                        'text-warning-emphasis border-warning': pedido.estado === 'Pendiente',
+                                        'text-primary border-primary': pedido.estado === 'En Camino',
+                                        'text-danger border-danger': pedido.estado === 'Cancelado'
+                                    }" [ngModel]="pedido.estado"
+                                (ngModelChange)="updateStatus(pedido.ID_pedido, $event)"
+                                [disabled]="pedido.estado === 'Cancelado'">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Camino">En Camino</option>
+                                <option value="Entregado">Entregado</option>
+                                <option value="Cancelado" disabled>Cancelado</option>
+                            </select>
+                        </td>
+                        <td class="pe-4 text-end">
+                            <button class="btn btn-sm btn-outline-danger" (click)="deletePedido(pedido.ID_pedido)"
+                                [disabled]="pedido.estado === 'Cancelado'">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
